@@ -65,6 +65,12 @@ main{padding:8px 0 64px}
 .bk svg{width:16px;height:16px;flex:none}
 @media(max-width:600px){.top .bk{flex:1 1 100%}}
 .rbk{grid-column:1/-1;justify-self:start;margin-top:10px;font-size:14px;min-height:40px;padding:8px 14px}
+.am{margin:-2px 0 14px}
+.am b{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.am ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.am li{font-size:13px;line-height:1.3;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:var(--bg)}
+.am li.k{border-color:var(--pine);font-weight:600;background:light-dark(#e6efe9,#1c3328)}
+.am li small{font-weight:400;color:var(--mute)}
 .scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .scale button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:20px;color:var(--mute);transition:background .15s,transform .1s}
 .scale button:hover:not(:disabled){border-color:var(--acc);color:var(--ink)}
@@ -123,14 +129,14 @@ const CONFIG = {
   title: 'Gdzie śpimy?',
   question: 'Oceń każdy nocleg w skali od 0 do 5 i wyślij głos. Głosować można raz.',
   options: [
-    { id: 'o1', label: 'Rancho Pod Giewontem', price: '191 zł', url: 'https://www.booking.com/hotel/pl/rancho-pod-giewontem.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
-    { id: 'o2', label: 'Willa Dream z basenem i jacuzzi', price: '173 zł', url: 'https://www.booking.com/hotel/pl/willa-silver.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
-    { id: 'o3', label: 'Villa Alexandra jacuzzi & sauna', price: '160 zł', url: 'https://www.booking.com/hotel/pl/villa-alexandra-koscielisko.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
-    { id: 'o4', label: 'Enklawa Natura', price: '187 zł', url: 'https://www.booking.com/hotel/pl/enklawa-natura.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
-    { id: 'o5', label: 'Honey Inn', price: '105 zł', url: 'https://www.booking.com/hotel/pl/honey-inn-kamienna.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
-    { id: 'o6', label: 'Willa Dream II z jacuzzi i sauna', price: '171 zł', url: 'https://www.booking.com/hotel/pl/willa-dream-holiday-z-sauna-i-jacuzzi.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
-    { id: 'o7', label: 'Góralska Dolina II Jacuzzi & Sauna', price: '240 zł', url: 'https://www.booking.com/hotel/pl/goralska-dolina-ii-jacuzzi-amp-sauna.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
-    { id: 'o8', label: 'Koperkowe Domki Zakopane', price: '127,50 zł', url: 'https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' }
+    { id: 'o1', label: 'Rancho Pod Giewontem', price: '191 zł', url: 'https://www.booking.com/hotel/pl/rancho-pod-giewontem.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1', amen: [['Jacuzzi','',1],['Bilard','',1],['Tenis stołowy','',0],['Pokój gier','',0],['Kominek','',0],['Grill','',0]] },
+    { id: 'o2', label: 'Willa Dream z basenem i jacuzzi', price: '173 zł', url: 'https://www.booking.com/hotel/pl/willa-silver.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1', amen: [['Basen','odkryty, podgrzewany, sezonowy',1],['Sauna','płatna',1],['Jacuzzi','płatne',1],['Bilard','',1],['Xbox 360','',0],['Badminton','',0],['Gry planszowe','',0],['Kominek','',0],['Grill','',0]] },
+    { id: 'o3', label: 'Villa Alexandra jacuzzi & sauna', price: '160 zł', url: 'https://www.booking.com/hotel/pl/villa-alexandra-koscielisko.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1', amen: [['Sauna','płatna',1],['Jacuzzi','płatne',1],['Gry planszowe','',0],['Miejsce na ognisko','',0],['Grill','',0]] },
+    { id: 'o4', label: 'Enklawa Natura', price: '187 zł', url: 'https://www.booking.com/hotel/pl/enklawa-natura.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1', amen: [['Sauna','',1],['Kominek','',0],['Grill','',0]] },
+    { id: 'o5', label: 'Honey Inn', price: '105 zł', url: 'https://www.booking.com/hotel/pl/honey-inn-kamienna.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1', amen: [['Sauna','',1],['Kominek','',0],['Miejsce na ognisko','',0]] },
+    { id: 'o6', label: 'Willa Dream II z jacuzzi i sauna', price: '171 zł', url: 'https://www.booking.com/hotel/pl/willa-dream-holiday-z-sauna-i-jacuzzi.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1', amen: [['Basen','odkryty, podgrzewany, sezonowy, płatny',1],['Sauna','płatna',1],['Jacuzzi','prywatne, płatne',1],['Bilard','',1],['Rzutki','',1],['Sala zabaw','',0],['Badminton','',0],['Netflix','',0],['Kominek','',0],['Grill','',0]] },
+    { id: 'o7', label: 'Góralska Dolina II Jacuzzi & Sauna', price: '240 zł', url: 'https://www.booking.com/hotel/pl/goralska-dolina-ii-jacuzzi-amp-sauna.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1', amen: [['Basen','odkryty, podgrzewany, całoroczny',1],['Sauna','',1],['Jacuzzi','prywatne',1],['Strefa spa','',0],['Kominek','',0],['Grill','',0]] },
+    { id: 'o8', label: 'Koperkowe Domki Zakopane', price: '127,50 zł', url: 'https://www.booking.com/hotel/pl/koperkowe-domki-zakopane.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1', amen: [['Basen','odkryty, podgrzewany, sezonowy',1],['Grill','',0]] }
   ]
 };
 /* ======================================================= */
@@ -164,6 +170,7 @@ $('#opts').innerHTML=CONFIG.options.map(o=>`<div class="card" data-id="${esc(o.i
     ${o.price?`<span class="price">${esc(o.price)} <small>/ os. / noc</small></span>`:''}
     ${/^https:\/\//.test(o.url||'')?`<a class="bk" href="${esc(o.url)}" target="_blank" rel="noopener">Zobacz nocleg na Booking.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`:''}
   </div>
+  ${(o.amen||[]).length?`<div class="am"><b>Strefa relaksu i rozrywki</b><ul>${o.amen.map(a=>`<li${a[2]?' class="k"':''}>${esc(a[0])}${a[1]?` <small>· ${esc(a[1])}</small>`:''}</li>`).join('')}</ul></div>`:''}
   <div class="scale" role="radiogroup" aria-label="Ocena: ${esc(o.label)}">${N.map(n=>`<button type="button" role="radio" data-n="${n}" aria-checked="false">${n}</button>`).join('')}</div>
   <div class="ends"><span>0 — nie</span><span>5 — bardzo chcę</span></div>
 </div>`).join('');
