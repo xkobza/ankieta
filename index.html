@@ -60,7 +60,11 @@ main{padding:8px 0 64px}
 .price{font-family:Fraunces,serif;font-weight:700;font-size:20px;color:var(--pine)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .price{color:#8fd1b0}}
 .price small{font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--mute)}
-.bk{font-size:14px;font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--acc);padding:6px 0}
+.bk{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#003b95;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:11px 18px;border-radius:12px;min-height:46px;box-shadow:0 2px 0 #00266b}
+.bk:hover{background:#00266b}
+.bk svg{width:16px;height:16px;flex:none}
+@media(max-width:600px){.top .bk{flex:1 1 100%}}
+.rbk{grid-column:1/-1;justify-self:start;margin-top:10px;font-size:14px;min-height:40px;padding:8px 14px}
 .scale{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .scale button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:20px;color:var(--mute);transition:background .15s,transform .1s}
 .scale button:hover:not(:disabled){border-color:var(--acc);color:var(--ink)}
@@ -119,12 +123,12 @@ const CONFIG = {
   title: 'Gdzie śpimy?',
   question: 'Oceń każdy nocleg w skali od 0 do 5 i wyślij głos. Głosować można raz.',
   options: [
-    { id: 'o1', label: 'Rancho Pod Giewontem', price: '191 zł', url: 'https://www.booking.com/Share-qTAueo' },
-    { id: 'o2', label: 'Willa Dream z basenem i jacuzzi', price: '173 zł', url: 'https://www.booking.com/Share-0ylZia' },
-    { id: 'o3', label: 'Villa Alexandra jacuzzi & sauna', price: '173 zł', url: 'https://www.booking.com/Share-8kBDx3' },
-    { id: 'o4', label: 'Enklawa Natura', price: '187 zł', url: 'https://www.booking.com/Share-U6e2wf' },
-    { id: 'o5', label: 'Honey Inn', price: '105 zł', url: 'https://www.booking.com/Share-m1SPNf' },
-    { id: 'o6', label: 'Willa Dream II z jacuzzi i sauna', price: '171 zł', url: 'https://www.booking.com/Share-EVbfB2' }
+    { id: 'o1', label: 'Rancho Pod Giewontem', price: '191 zł', url: 'https://www.booking.com/hotel/pl/rancho-pod-giewontem.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
+    { id: 'o2', label: 'Willa Dream z basenem i jacuzzi', price: '173 zł', url: 'https://www.booking.com/hotel/pl/willa-silver.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
+    { id: 'o3', label: 'Villa Alexandra jacuzzi & sauna', price: '173 zł', url: 'https://www.booking.com/hotel/pl/villa-alexandra-koscielisko.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
+    { id: 'o4', label: 'Enklawa Natura', price: '187 zł', url: 'https://www.booking.com/hotel/pl/enklawa-natura.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
+    { id: 'o5', label: 'Honey Inn', price: '105 zł', url: 'https://www.booking.com/hotel/pl/honey-inn-kamienna.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' },
+    { id: 'o6', label: 'Willa Dream II z jacuzzi i sauna', price: '171 zł', url: 'https://www.booking.com/hotel/pl/willa-dream-holiday-z-sauna-i-jacuzzi.pl.html?checkin=2027-06-11&checkout=2027-06-13&group_adults=13&group_children=0&no_rooms=1' }
   ]
 };
 /* ======================================================= */
@@ -156,7 +160,7 @@ $('#opts').innerHTML=CONFIG.options.map(o=>`<div class="card" data-id="${esc(o.i
   <div class="top">
     <span class="name">${esc(o.label)}</span>
     ${o.price?`<span class="price">${esc(o.price)} <small>/ os. / noc</small></span>`:''}
-    ${/^https:\/\//.test(o.url||'')?`<a class="bk" href="${esc(o.url)}" target="_blank" rel="noopener">Zobacz na Booking ↗</a>`:''}
+    ${/^https:\/\//.test(o.url||'')?`<a class="bk" href="${esc(o.url)}" target="_blank" rel="noopener">Zobacz nocleg na Booking.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`:''}
   </div>
   <div class="scale" role="radiogroup" aria-label="Ocena: ${esc(o.label)}">${N.map(n=>`<button type="button" role="radio" data-n="${n}" aria-checked="false">${n}</button>`).join('')}</div>
   <div class="ends"><span>0 — nie</span><span>5 — bardzo chcę</span></div>
@@ -225,6 +229,7 @@ function renderRes(d){
       <div class="rmeta">${esc(r.o.price||'')}${r.o.price?' / os. / noc · ':''}${r.cnt} ${r.cnt===1?'ocena':few(r.cnt)?'oceny':'ocen'}</div>
       <div class="track"><i style="width:${r.avg===null?0:(r.avg/5*100).toFixed(1)}%"></i></div>
       <div class="hist" aria-label="Rozkład ocen">${N.map(n=>`<div class="col"><div class="b" style="height:${(r.dist[n]/mx*100).toFixed(0)}%"></div><span class="n">${n}</span><span class="c">${r.dist[n]}</span></div>`).join('')}</div>
+      ${/^https:\/\//.test(r.o.url||'')?`<a class="bk rbk" href="${esc(r.o.url)}" target="_blank" rel="noopener">Zobacz na Booking.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>`:''}
     </div>`;
   }).join('');
 }
